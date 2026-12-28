@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>듬배산 등산 지도 · 남동고 등산 메이트</title>
+  <link rel="icon" href="logo_real.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/pretendard/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="map-page no-copy">
+  <aside id="sidebar" class="sidebar" aria-label="메뉴"></aside>
+
+  <main class="main">
+    <div class="block-container" id="page-content">
+      <h1>듬배산 등산 지도</h1>
+
+      <div id="map-section">
+        <div id="course-picker" class="course-picker" role="group" aria-label="코스 선택"></div>
+        <div class="st-columns map-columns">
+          <div class="st-column map-column">
+            <!-- 모바일: 지도 위에 뜨는 메뉴 + 코스 선택 캡슐 -->
+            <div id="map-search" class="map-search"></div>
+            <div id="map" class="map-view" role="region" aria-label="등산로 지도"></div>
+          </div>
+
+          <!-- 모바일: 아래에서 끌어올리는 패널. 데스크톱에서는 지도 옆·아래에 그대로 놓임 -->
+          <div id="map-sheet" class="map-sheet">
+            <button type="button" id="sheet-handle" class="sheet-handle" aria-expanded="false" aria-controls="sheet-body">
+              <span class="sheet-grip" aria-hidden="true"></span>
+              <span class="sheet-hint" aria-hidden="true">위로 밀어 올려 코스 목록 보기</span>
+              <span class="sr-only">코스 안내 펼치기</span>
+            </button>
+            <div id="sheet-body" class="sheet-body">
+              <div class="st-column info-column" id="course-info"></div>
+
+              <section id="photo-section" class="photo-section">
+                <h2>지점 사진</h2>
+                <div id="photo-list"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/map-page.js"></script>
+</body>
+</html>
